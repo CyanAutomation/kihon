@@ -10,6 +10,7 @@ const root = join(__dirname, '../..');
 const workflow = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8');
 
 interface WorkflowStep {
+  name?: string;
   uses?: string;
   run?: string;
   if?: string;
@@ -226,6 +227,22 @@ test('CI caches and installs every configured Playwright browser', () => {
   assert.ok(configuredBrowsers.length > 0, 'Playwright must define browser projects');
   assert.ok(configuredBrowsers.every((browser): browser is string => typeof browser === 'string'));
   assert.deepEqual([...new Set(installedBrowsers)].sort(), [...new Set(configuredBrowsers as string[])].sort());
+});
+
+test('CI ignores unrelated apt feeds before installing Playwright dependencies', () => {
+  const validationSteps = readValidationSteps();
+  const browserInstallIndex = validationSteps.findIndex((step) =>
+    step.run?.startsWith('npx playwright install --with-deps')
+  );
+  assert.ok(browserInstallIndex >= 0, 'CI must install Playwright browser dependencies');
+  const aptFeedCleanup = validationSteps
+    .slice(0, browserInstallIndex)
+    .find((step) => step.name === 'Disable unavailable Microsoft apt feed');
+  assert.ok(aptFeedCleanup, 'CI must disable unrelated apt feeds before browser installation');
+  assert.ok(
+    aptFeedCleanup.run?.includes('/etc/apt/sources.list.d') && aptFeedCleanup.run.includes('rm'),
+    'CI must exclude unrelated Microsoft apt feeds before installing browser dependencies'
+  );
 });
 
 test('CI uploads browser diagnostics only after a failed validation run', () => {
