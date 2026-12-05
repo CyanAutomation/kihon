@@ -37,6 +37,7 @@ interface DependabotConfig {
     directory: string;
     schedule: { interval: string };
     cooldown: { 'default-days': number };
+    groups?: Record<string, { patterns: string[] }>;
   }>;
 }
 
@@ -188,6 +189,12 @@ test('CI runs weekly CodeQL analysis with scoped code-scanning permissions', () 
   assert.ok(codeql.steps.some((step) => step.uses?.startsWith('github/codeql-action/init@')));
   assert.ok(codeql.steps.some((step) => step.uses?.startsWith('github/codeql-action/analyze@')));
   const init = codeql.steps.find((step) => step.uses?.startsWith('github/codeql-action/init@'));
+  const analyze = codeql.steps.find((step) => step.uses?.startsWith('github/codeql-action/analyze@'));
+  assert.equal(
+    init?.uses?.split('@')[1],
+    analyze?.uses?.split('@')[1],
+    'all CodeQL action steps must use the same revision'
+  );
   assert.equal(init?.with?.languages, 'javascript-typescript');
   assert.equal(init?.with?.['build-mode'], 'none');
 });
@@ -243,6 +250,10 @@ test('Dependabot checks npm and GitHub Actions weekly with a cooldown', () => {
     { ecosystem: 'github-actions', directory: '/', interval: 'weekly' }
   ]);
   assert.ok(dependabot.updates.every((update) => update.cooldown['default-days'] === 7));
+  const actionsUpdate = dependabot.updates.find(
+    (update) => update['package-ecosystem'] === 'github-actions'
+  );
+  assert.deepEqual(actionsUpdate?.groups?.['codeql-action']?.patterns, ['github/codeql-action/*']);
 });
 
 test('Playwright covers Chromium, Firefox, and WebKit and retains failure diagnostics', () => {
