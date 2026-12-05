@@ -221,6 +221,22 @@ test('CI caches and installs every configured Playwright browser', () => {
   assert.deepEqual([...new Set(installedBrowsers)].sort(), [...new Set(configuredBrowsers as string[])].sort());
 });
 
+test('CI ignores unrelated apt feeds before installing Playwright dependencies', () => {
+  const validationSteps = readValidationSteps();
+  const browserInstallIndex = validationSteps.findIndex((step) =>
+    step.run?.startsWith('npx playwright install --with-deps')
+  );
+  assert.ok(browserInstallIndex >= 0, 'CI must install Playwright browser dependencies');
+  assert.ok(
+    validationSteps.slice(0, browserInstallIndex).some((step) =>
+      step.run?.includes('packages.microsoft.com') &&
+      step.run.includes('/etc/apt/sources.list.d') &&
+      step.run.includes('rm')
+    ),
+    'CI must exclude unrelated Microsoft apt feeds before installing browser dependencies'
+  );
+});
+
 test('CI uploads browser diagnostics only after a failed validation run', () => {
   const validationSteps = readValidationSteps();
   const artifactUpload = validationSteps.find((step) => step.uses?.startsWith('actions/upload-artifact@'));

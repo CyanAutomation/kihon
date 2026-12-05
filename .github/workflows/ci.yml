@@ -35,6 +35,10 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+      - name: Disable unavailable Microsoft apt feed
+        run: |
+          find /etc/apt/sources.list.d -type f -exec grep -lZF 'packages.microsoft.com' {} + |
+            sudo xargs -0r rm -f
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
       - run: npm run test:package
