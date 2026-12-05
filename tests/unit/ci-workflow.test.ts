@@ -10,6 +10,7 @@ const root = join(__dirname, '../..');
 const workflow = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8');
 
 interface WorkflowStep {
+  name?: string;
   uses?: string;
   run?: string;
   if?: string;
@@ -227,12 +228,12 @@ test('CI ignores unrelated apt feeds before installing Playwright dependencies',
     step.run?.startsWith('npx playwright install --with-deps')
   );
   assert.ok(browserInstallIndex >= 0, 'CI must install Playwright browser dependencies');
+  const aptFeedCleanup = validationSteps
+    .slice(0, browserInstallIndex)
+    .find((step) => step.name === 'Disable unavailable Microsoft apt feed');
+  assert.ok(aptFeedCleanup, 'CI must disable unrelated apt feeds before browser installation');
   assert.ok(
-    validationSteps.slice(0, browserInstallIndex).some((step) =>
-      step.run?.includes('packages.microsoft.com') &&
-      step.run.includes('/etc/apt/sources.list.d') &&
-      step.run.includes('rm')
-    ),
+    aptFeedCleanup.run?.includes('/etc/apt/sources.list.d') && aptFeedCleanup.run.includes('rm'),
     'CI must exclude unrelated Microsoft apt feeds before installing browser dependencies'
   );
 });
