@@ -72,7 +72,7 @@
     "ajv-formats": "^3.0.1",
     "esbuild": "^0.28.2",
     "fallow": "3.50.0",
-    "fallow-type-aware": "3.47.0",
+    "fallow-type-aware": "3.50.0",
     "html-validate": "~11.23.0",
     "postcss": "^8.5.34",
     "tsx": "^4.23.15",
