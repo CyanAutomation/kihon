@@ -38,7 +38,7 @@ function relativeLuminance(color: string): number {
   }
 
   const digits = color.slice(1);
-  const rgb = Number.parseInt(color.length === 4 ? digits.replace(/./g, (digit) => digit.repeat(2)) : digits, 16);
+  const rgb = Number.parseInt(color.length === 4 ? digits.replace(/[0-9a-f]/gi, (digit) => digit.repeat(2)) : digits, 16);
   return 0.2126 * linearSrgb(rgb >> 16)
     + 0.7152 * linearSrgb((rgb >> 8) & 0xff)
     + 0.0722 * linearSrgb(rgb & 0xff);
