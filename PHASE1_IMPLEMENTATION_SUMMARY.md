@@ -10,7 +10,7 @@ Kihon provides a framework-free set of design tokens, base styles, and a static 
 - DTCG 2025.10 token files are validated against the vendored official JSON Schema and additional type-specific value checks.
 - Dimensions, durations, colors, and shadow sub-values use typed DTCG structures.
 - Alias resolution rejects unresolved references and direct or indirect cycles.
-- Approved text, control, border, and focus color pairings are measured in both themes with `wcag-contrast`.
+- Approved text, control, border, and focus color pairings are measured in both themes using the WCAG relative luminance formula.
 - Foundation styling for buttons and form controls uses opt-in `.kh-*` classes. Unclassed controls retain browser styling; selects keep their native appearance.
 - Theme controls distinguish selected mode from current appearance and handle unavailable browser storage.
 - Playwright tests cover theme selection and persistence, system preference changes, storage failure, visible keyboard focus, common viewport widths, and in-page links in Chromium.
