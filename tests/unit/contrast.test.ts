@@ -4,8 +4,36 @@ import { contrastRatio, resolveThemeColors, validateThemeContrast, validateTheme
 import { loadTokenDocuments } from '../../scripts/token-validation.ts';
 import { jsonObjectAtPath, setTokenValueAtPath, tokenDefinitionAtPath } from './token-test-helpers.ts';
 
-test('calculates WCAG contrast ratios from hex colors', () => {
-  assert.ok(Math.abs(contrastRatio('#000000', '#ffffff') - 21) < 0.01);
+test('calculates WCAG contrast ratios from opaque hex colors', () => {
+  assert.equal(contrastRatio('#000000', '#ffffff'), 21);
+  assert.equal(contrastRatio('#FFF', '#000'), 21);
+  assert.equal(contrastRatio('#aBc', '#AABBCC'), 1);
+});
+
+test('rejects invalid or alpha-bearing hex colors instead of computing a misleading ratio', () => {
+  for (const invalid of ['fff', '#12', '#gggggg', '#ffff', '#ffffff80', 'red', '#fff\n']) {
+    assert.throws(() => contrastRatio(invalid, '#fff'), /opaque sRGB hex color/);
+    assert.throws(() => contrastRatio('#fff', invalid), /opaque sRGB hex color/);
+  }
+});
+
+test('applies the 3:1 and 4.5:1 thresholds before rounding', () => {
+  const background = '#ffffff';
+  const focusRingFailure = '#419ae7'; // 2.99961:1
+  const textFailure = '#c35442'; // 4.49947:1
+  const failures = validateThemeContrast({
+    demo: { background, 'focus-ring': focusRingFailure, 'text-primary': textFailure }
+  });
+  assert.equal(contrastRatio(focusRingFailure, background).toFixed(2), '3.00');
+  assert.equal(contrastRatio(textFailure, background).toFixed(2), '4.50');
+  assert.ok(failures.some((error) => error.startsWith('demo: focus-ring on background is ')));
+  assert.ok(failures.some((error) => error.startsWith('demo: text-primary on background is ')));
+
+  const passes = validateThemeContrast({
+    demo: { background, 'focus-ring': '#27a1c6', 'text-primary': '#827742' }
+  });
+  assert.ok(!passes.some((error) => error.startsWith('demo: focus-ring on background is ')));
+  assert.ok(!passes.some((error) => error.startsWith('demo: text-primary on background is ')));
 });
 
 test('checks approved text pairings independently in light and dark themes', () => {

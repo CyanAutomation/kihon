@@ -1,4 +1,3 @@
-import wcagContrast from 'wcag-contrast';
 import { TokenResolver } from './token-resolver.ts';
 import { formatColor } from './token-format.ts';
 import { createTokenContext } from './token-context.ts';
@@ -27,8 +26,28 @@ const APPROVED_PAIRS = [
 ];
 const CONTRAST_COLOR_ROLES = new Set(APPROVED_PAIRS.flatMap(({ foreground, background }) => [foreground, background]));
 
+// WCAG 2.2 relative luminance for opaque sRGB: https://www.w3.org/TR/WCAG22/#dfn-relative-luminance
+function linearSrgb(channel: number): number {
+  const srgb = channel / 255;
+  return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
+}
+
+function relativeLuminance(color: string): number {
+  if ((color.length !== 4 && color.length !== 7) || !/^#[0-9a-f]+$/i.test(color)) {
+    throw new Error(`Expected an opaque sRGB hex color (#RGB or #RRGGBB), got ${JSON.stringify(color)}`);
+  }
+
+  const digits = color.slice(1);
+  const rgb = Number.parseInt(color.length === 4 ? digits.replace(/./g, (digit) => digit.repeat(2)) : digits, 16);
+  return 0.2126 * linearSrgb(rgb >> 16)
+    + 0.7152 * linearSrgb((rgb >> 8) & 0xff)
+    + 0.0722 * linearSrgb(rgb & 0xff);
+}
+
 function contrastRatio(foreground: string, background: string): number {
-  return wcagContrast.hex(foreground, background);
+  const first = relativeLuminance(foreground);
+  const second = relativeLuminance(background);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
 function resolveThemeColors(theme: TokenData, documents: TokenDocuments = {}): Record<string, string> {
