@@ -20,7 +20,7 @@
       <button type="button" data-kh-theme-toggle="light" aria-pressed="false">Light</button>
       <button type="button" data-kh-theme-toggle="dark" aria-pressed="true">Dark</button>
     </nav>
-    <p class="xp-visually-hidden" data-kh-theme-status aria-live="polite"></p>
+    <p class="kh-sr-only" data-kh-theme-status aria-live="polite"></p>
   </header>
   <main id="main" class="xp-tablet-shell" data-mobile-view="list">
     <nav class="xp-workspace-nav" aria-label="Training workspace">
@@ -35,7 +35,7 @@
       <div class="xp-list-heading">
         <p class="xp-eyebrow">TRAINING LOG</p>
         <h1 id="library-title">Sessions</h1>
-        <label class="xp-visually-hidden" for="session-search">Search sessions</label>
+        <label class="kh-sr-only" for="session-search">Search sessions</label>
         <input id="session-search" class="kh-input" type="search" placeholder="Search sessions" data-session-search>
       </div>
       <ul class="xp-session-rows">
@@ -53,6 +53,7 @@
         </button></li>
       </ul>
       <p class="xp-empty-state" data-session-empty hidden>No sessions match this search.</p>
+      <p class="kh-sr-only" data-session-filter-status role="status" aria-live="polite" aria-atomic="true"></p>
       <a class="kh-button kh-button--secondary xp-new-session" href="iphone-session.html">New session</a>
     </section>
     <article class="xp-session-detail" aria-labelledby="session-detail-title">

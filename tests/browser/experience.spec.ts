@@ -103,17 +103,27 @@ test('iPad search shows an empty state and restores sessions when cleared', asyn
   const rows = page.locator('[data-session-title]');
   const rowItems = rows.locator('xpath=..');
   const emptyState = page.locator('[data-session-empty]');
+  const status = page.getByRole('status');
+
+  await search.fill('Newaza');
+  await expect(rows.filter({ visible: true })).toHaveCount(1);
+  await expect(status).toHaveText('1 session shown.');
+  await expect(search).toBeFocused();
 
   await search.fill('no matching session');
   await expect(rows).toHaveCount(4);
   await expect(rows.filter({ visible: true })).toHaveCount(0);
   await expect(rowItems.filter({ visible: true })).toHaveCount(0);
   await expect(emptyState).toBeVisible();
+  await expect(status).toHaveText('No sessions match this search.');
+  await expect(search).toBeFocused();
 
   await search.clear();
   await expect(rows.filter({ visible: true })).toHaveCount(4);
   await expect(rowItems.filter({ visible: true })).toHaveCount(4);
   await expect(emptyState).toBeHidden();
+  await expect(status).toHaveText('4 sessions shown.');
+  await expect(search).toBeFocused();
 });
 
 test('iPad list and detail remain available without the demo behavior script', async ({ page }) => {
