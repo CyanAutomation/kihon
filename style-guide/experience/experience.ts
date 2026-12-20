@@ -17,12 +17,18 @@ if (themeColorMeta) {
   syncThemeColor();
 }
 
+const announceStatus = (status: HTMLElement | null, message: string): void => {
+  if (status) status.textContent = message;
+};
+
 const captureForm = document.querySelector<HTMLFormElement>('[data-session-form]');
 if (captureForm) {
   captureForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    const status = document.querySelector<HTMLElement>('[data-session-status]');
-    if (status) status.textContent = 'Session captured in this local demonstration. No data was sent or stored.';
+    announceStatus(
+      document.querySelector<HTMLElement>('[data-session-status]'),
+      'Session captured in this local demonstration. No data was sent or stored.'
+    );
   });
 }
 
@@ -35,6 +41,7 @@ if (tabletShell) {
   const detailDuration = tabletShell.querySelector<HTMLElement>('[data-detail-duration]');
   const search = tabletShell.querySelector<HTMLInputElement>('[data-session-search]');
   const emptyState = tabletShell.querySelector<HTMLElement>('[data-session-empty]');
+  const filterStatus = tabletShell.querySelector<HTMLElement>('[data-session-filter-status]');
   const backButton = tabletShell.querySelector<HTMLButtonElement>('[data-session-back]');
 
   if (detailTitle && detailDate && detailSummary && detailDuration) {
@@ -70,6 +77,12 @@ if (tabletShell) {
           return matches;
         });
         if (emptyState) emptyState.hidden = visibleRows.length > 0;
+        announceStatus(
+          filterStatus,
+          visibleRows.length === 0
+            ? 'No sessions match this search.'
+            : `${visibleRows.length} session${visibleRows.length === 1 ? '' : 's'} shown.`
+        );
         const selected = sessionRows.find((row) => row.getAttribute('aria-pressed') === 'true');
         const firstVisible = visibleRows[0];
         if (firstVisible && (!selected || selected.hidden)) selectSession(firstVisible, false, false);
@@ -90,8 +103,10 @@ const reportPeriod = document.querySelector<HTMLSelectElement>('[data-report-per
 const exportButton = document.querySelector<HTMLButtonElement>('[data-export-report]');
 if (reportPeriod) {
   reportPeriod.addEventListener('change', () => {
-    const status = document.querySelector<HTMLElement>('[data-export-status]');
-    if (status) status.textContent = 'Selected range: ' + (reportPeriod.options[reportPeriod.selectedIndex]?.text ?? '') + '. The figures on this reference screen are illustrative.';
+    announceStatus(
+      document.querySelector<HTMLElement>('[data-export-status]'),
+      'Selected range: ' + (reportPeriod.options[reportPeriod.selectedIndex]?.text ?? '') + '. The figures on this reference screen are illustrative.'
+    );
   });
 }
 
@@ -107,7 +122,9 @@ if (exportButton) {
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    const status = document.querySelector<HTMLElement>('[data-export-status]');
-    if (status) status.textContent = 'Sample CSV downloaded. A production app owns report generation and export permissions.';
+    announceStatus(
+      document.querySelector<HTMLElement>('[data-export-status]'),
+      'Sample CSV downloaded. A production app owns report generation and export permissions.'
+    );
   });
 }
