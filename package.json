@@ -63,7 +63,8 @@
     "fallow:dead-code": "fallow dead-code --format json --quiet",
     "fallow:dupes": "fallow dupes --format json --quiet",
     "fallow:health": "fallow health --format json --quiet",
-    "fallow:audit": "fallow audit --format json --quiet"
+    "fallow:audit": "fallow audit --format json --quiet",
+    "fallow:changed": "fallow audit --config .fallow-changed.json --gate new-only"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

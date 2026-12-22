@@ -2,8 +2,15 @@
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
   "minimumVersion": "3.47.0",
   "entry": [
-    "src/ts/**/*.ts",
-    "style-guide/**/*.ts",
+    "src/ts/dialogs.ts",
+    "src/ts/sidebar.ts",
+    "style-guide/buttons.ts",
+    "style-guide/dialogs.ts",
+    "style-guide/experience/experience.ts",
+    "style-guide/forms.ts",
+    "style-guide/settings.ts",
+    "style-guide/sidebar.ts",
+    "style-guide/theme.ts",
     "src/css/base.css",
     "style-guide/**/*.css"
   ],
@@ -12,11 +19,15 @@
     "playwright.config.ts"
   ],
   "duplicates": {
-    "ignore": ["src/js/**"]
+    "ignore": [
+      "src/js/**"
+    ]
   },
   "health": {
     "coverage": "coverage/v8",
-    "ignore": ["src/js/**"]
+    "ignore": [
+      "src/js/**"
+    ]
   },
   "typeAware": {
     "enabled": true,

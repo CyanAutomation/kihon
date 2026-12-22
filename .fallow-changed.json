@@ -1,0 +1,6 @@
+{
+  "extends": ".fallowrc.json",
+  "health": {
+    "coverage": null
+  }
+}
