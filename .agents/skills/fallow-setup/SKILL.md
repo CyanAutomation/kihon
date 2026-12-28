@@ -3,7 +3,7 @@ name: fallow-setup
 description: Set up or modernize code-quality tooling for JavaScript and TypeScript projects. Use when creating a project, adding code-health or CI quality checks, making a repository agent-ready, or consolidating dead-code, duplication, architecture, dependency, and changed-code analysis. Do not use for formatting-only, lint-rule-only, or TypeScript type-error tasks. Do not use to run an analysis of a project that is already set up; use the fallow skill for that.
 license: MIT
 ---
-<!-- fallow:agent-install v1 skill=stub version=3.47.0 -->
+<!-- fallow:agent-install v1 skill=stub version=4.0.1 -->
 
 # Fallow setup
 
@@ -13,3 +13,5 @@ This pointer skill was written by `fallow agent install`. The complete, version-
 - `node_modules/fallow/skills/fallow-setup/references/` (tooling detection, configuration and install, CI gate)
 
 Read that `SKILL.md` before running fallow. Resolve current flags from `fallow --help` and `fallow <command> --help`, never from memory.
+
+This repository pins Fallow `4.0.1`. Review the official `fallow migrate v4 --preserve-v3-defaults` preview before changing configuration or CI. Preserve this repository's entry paths, type-aware projects, coverage behavior, duplication scope, rule severities, and advisory gate.
