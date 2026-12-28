@@ -118,13 +118,18 @@ The style guide's maintained scripts also use TypeScript. `npm run build:style-g
 
 ### Code health with Fallow
 
-Fallow is a development dependency. Use `npm run fallow:dead-code`,
+Fallow is pinned to `4.0.1` with the matching `fallow-type-aware` companion.
+Use `npm run fallow:dead-code`, `npm run fallow:architecture`,
 `npm run fallow:dupes`, `npm run fallow:health`, or `npm run fallow:audit` for
 JSON reports. `.fallowrc.json` lists the TypeScript build inputs and CSS roots,
-all four TypeScript projects, and the generated compatibility output policy.
-The unit test command in `npm test` also writes raw V8 coverage, which Fallow
-uses for measured CRAP scores. Fallow complements `npm run typecheck`; it does
-not replace TypeScript compiler checks.
+all four TypeScript projects, the generated compatibility output policy, and
+the v3 duplication scope and rule severities carried forward by the reviewed
+v4 migration. `.fallow-changed.json` disables coverage for the changed-code
+audit and keeps the existing error-level rules. The unit test command in
+`npm test` also writes raw V8 coverage, which Fallow uses for measured CRAP
+scores. Fallow complements `npm run typecheck`; it does not replace TypeScript
+compiler checks. See [Fallow v4 adoption](fallow-v4-adoption.md) for the
+protocol, CI guards, and migration evidence.
 
 The internal package generates separate native ESM (`.mjs`), CommonJS (`.cjs`), module-specific declaration (`.d.mts`/`.d.cts`), browser-global, and CSS artifacts under `dist/`. `dist/` is ignored by Git. `npm pack` runs the `prepack` build automatically, and package tests verify that this archive contains every export and only the consumer files. The package contract is described in [`distribution.md`](distribution.md).
 
