@@ -1,5 +1,7 @@
 # Kihon (基本)
 
+[![CI](https://github.com/CyanAutomation/kihon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CyanAutomation/kihon/actions/workflows/ci.yml)
+
 **The UI foundation for CyanAutomation.**
 
 Kihon defines a lightweight, framework-free design system for CyanAutomation web applications: shared design decisions, accessible interface conventions, reusable CSS and small, optional TypeScript enhancements. It draws inspiration from Apple's Human Interface Guidelines—particularly the clarity and ergonomics of macOS and iOS—while remaining a web-native system rather than an imitation of SwiftUI.
