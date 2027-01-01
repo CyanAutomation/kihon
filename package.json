@@ -75,7 +75,7 @@
     "esbuild": "^0.28.2",
     "fallow": "4.0.1",
     "fallow-type-aware": "4.0.1",
-    "html-validate": "~11.29.0",
+    "html-validate": "~11.30.0",
     "postcss": "^8.5.35",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
